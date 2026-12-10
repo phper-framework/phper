@@ -1439,7 +1439,7 @@ checksum = "e3148f5046208a5d56bcfc03053e3ca6334e51da8dfb19b6cdc8b306fae3283e"
 
 [[package]]
 name = "phper"
-version = "0.19.0"
+version = "0.19.1"
 dependencies = [
  "cfg-if",
  "derive_more",
@@ -1454,7 +1454,7 @@ dependencies = [
 
 [[package]]
 name = "phper-alloc"
-version = "0.17.0"
+version = "0.17.1"
 dependencies = [
  "phper-build",
  "phper-sys",
@@ -1462,7 +1462,7 @@ dependencies = [
 
 [[package]]
 name = "phper-build"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "phper-sys",
 ]
@@ -1526,7 +1526,7 @@ dependencies = [
 
 [[package]]
 name = "phper-sys"
-version = "0.17.0"
+version = "0.17.1"
 dependencies = [
  "bindgen",
  "cc",

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.1](https://github.com/phper-framework/phper/compare/phper-sys-v0.17.0...phper-sys-v0.17.1) - 2026-12-10
+
+### Fixed
+
+- *(phper-sys)* build bindgen without prettyplease ([#278](https://github.com/phper-framework/phper/pull/278))
+
 ## [0.17.0](https://github.com/phper-framework/phper/compare/phper-sys-v0.16.0...phper-sys-v0.17.0) - 2026-11-23
 
 ### Added
