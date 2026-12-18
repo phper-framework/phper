@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.1](https://github.com/phper-framework/phper/compare/phper-v0.19.0...phper-v0.19.1) - 2026-12-10
+
+### Other
+
+- updated the following local packages: phper-sys, phper-build, phper-alloc
+
 ## [0.19.0](https://github.com/phper-framework/phper/compare/phper-v0.18.0...phper-v0.19.0) - 2026-11-23
 
 ### Added

@@ -22,9 +22,9 @@ repository = "https://github.com/phper-framework/phper"
 rust-version = "1.85"
 
 [workspace.dependencies]
-phper = { version = "0.19.0", path = "./phper" }
-phper-alloc = { version = "0.17.0", path = "./phper-alloc" }
-phper-build = { version = "0.16.0", path = "./phper-build" }
+phper = { version = "0.19.1", path = "./phper" }
+phper-alloc = { version = "0.17.1", path = "./phper-alloc" }
+phper-build = { version = "0.16.1", path = "./phper-build" }
 phper-macros = { version = "0.16.0", path = "./phper-macros" }
-phper-sys = { version = "0.17.0", path = "./phper-sys" }
+phper-sys = { version = "0.17.1", path = "./phper-sys" }
 phper-test = { version = "0.17.0", path = "./phper-test" }
