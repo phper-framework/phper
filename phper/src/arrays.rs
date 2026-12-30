@@ -185,20 +185,20 @@ impl ZArr {
     ///
     /// Notice that phper prefer to use [`Symtables`](https://www.phpinternalsbook.com/php5/hashtables/array_api.html#symtables) api `zend_symtable_*`,
     /// so `get(42)` and `get("42")` should be considered the same.
-    pub fn get<'a>(&self, key: impl Into<Key<'a>>) -> Option<&'a ZVal> {
-        self.inner_get(key).map(|v| &*v)
+    pub fn get<'a, 'key>(&'a self, key: impl Into<Key<'key>>) -> Option<&'a ZVal> {
+        unsafe { ZVal::try_from_ptr(self.inner_get(key)) }
     }
 
     /// Get item by key.
     ///
     /// Notice that phper prefer to use [`Symtables`](https://www.phpinternalsbook.com/php5/hashtables/array_api.html#symtables) api `zend_symtable_*`,
     /// so `get_mut(42)` and `get_mut("42")` should be considered the same.
-    pub fn get_mut<'a>(&mut self, key: impl Into<Key<'a>>) -> Option<&'a mut ZVal> {
-        self.inner_get(key)
+    pub fn get_mut<'a, 'key>(&'a mut self, key: impl Into<Key<'key>>) -> Option<&'a mut ZVal> {
+        unsafe { ZVal::try_from_mut_ptr(self.inner_get(key)) }
     }
 
     #[allow(clippy::useless_conversion)]
-    fn inner_get<'a>(&self, key: impl Into<Key<'a>>) -> Option<&'a mut ZVal> {
+    fn inner_get<'key>(&self, key: impl Into<Key<'key>>) -> *mut zval {
         let key = key.into();
         let ptr = self.as_ptr() as *mut _;
         unsafe {
@@ -219,9 +219,9 @@ impl ZArr {
                 }
             };
             if value.is_null() {
-                None
+                null_mut()
             } else {
-                Some(ZVal::from_mut_ptr(value))
+                value
             }
         }
     }
@@ -304,9 +304,11 @@ impl ZArr {
     /// ```
     pub fn entry<'a>(&'a mut self, key: impl Into<Key<'a>>) -> Entry<'a> {
         let key = key.into();
-        match self.get_mut(key.clone()) {
-            Some(val) => Entry::Occupied(OccupiedEntry(val)),
-            None => Entry::Vacant(VacantEntry { arr: self, key }),
+        let value = self.inner_get(key.clone());
+        if value.is_null() {
+            Entry::Vacant(VacantEntry { arr: self, key })
+        } else {
+            Entry::Occupied(OccupiedEntry(unsafe { ZVal::from_mut_ptr(value) }))
         }
     }
 
