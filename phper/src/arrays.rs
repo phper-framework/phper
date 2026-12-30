@@ -218,11 +218,7 @@ impl ZArr {
                     phper_zend_symtable_str_find(ptr, s.as_c_str_ptr(), s.len().try_into().unwrap())
                 }
             };
-            if value.is_null() {
-                null_mut()
-            } else {
-                value
-            }
+            if value.is_null() { null_mut() } else { value }
         }
     }
 
