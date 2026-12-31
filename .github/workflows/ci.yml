@@ -45,9 +45,8 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      id-token: write # crates.io Trusted Publishing
     uses: ./.github/workflows/release-plz.yml
-    secrets:
-      CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
 
   # standalone checks that do not rely on PHP version
   lint:
