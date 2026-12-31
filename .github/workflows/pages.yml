@@ -1,10 +1,10 @@
 # Builds the website (home page plus versioned docs, see site/build_site.py)
 # and deploys it to GitHub Pages. Pull requests only build it.
 #
-# Release-plz runs on every push to master and creates the release tags with
-# GITHUB_TOKEN, which does not trigger tag events in other workflows. So the
-# deployment follows Release-plz instead, and picks up both master and newly
-# tagged releases. Keep the name below in sync with release-plz.yml.
+# CI runs Release-plz on every push to master, which creates the release tags
+# with GITHUB_TOKEN, and that does not trigger tag events in other workflows. So
+# the deployment follows CI instead, whether it passed or not, and picks up both
+# master and newly tagged releases. Keep the name below in sync with ci.yml.
 
 name: Pages
 
@@ -12,7 +12,7 @@ on:
   pull_request:
     branches: [ "**" ]
   workflow_run:
-    workflows: [ "Release-plz" ]
+    workflows: [ "CI" ]
     types: [ completed ]
     branches: [ master ]
   workflow_dispatch:
@@ -22,9 +22,10 @@ permissions:
 
 # Deployments run one at a time, and a newer pending one replaces the older,
 # so an outdated build never overwrites a newer one. Pull requests only cancel
-# their own older runs.
+# their own older runs. Runs following a pull request's CI do nothing, and stay
+# out of the deployment queue.
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || 'pages' }}
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || github.event.workflow_run.event == 'pull_request' && format('pages-skip-{0}', github.run_id) || 'pages' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -33,6 +34,8 @@ env:
 jobs:
   build:
     name: Build
+    # A fork's branch can also be named master, so check the triggering event.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'push'
     runs-on: ubuntu-26.04
     steps:
       # The full history includes the release tags the docs are built from.

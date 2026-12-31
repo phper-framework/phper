@@ -4,10 +4,12 @@ permissions:
   pull-requests: write
   contents: write
 
+# Called by ci.yml for pushes to master, after the checks have passed.
 on:
-  push:
-    branches:
-      - master
+  workflow_call:
+    secrets:
+      CARGO_REGISTRY_TOKEN:
+        required: true
 
 env:
   RUST_LOG: debug
