@@ -4,10 +4,13 @@ permissions:
   pull-requests: write
   contents: write
 
+# Called by ci.yml for pushes to master, after the checks have passed.
+#
+# Publishing uses crates.io Trusted Publishing. crates.io matches the workflow
+# that was triggered, so the trusted publisher of each crate must name ci.yml,
+# not this file, with the environment `release`.
 on:
-  push:
-    branches:
-      - master
+  workflow_call:
 
 env:
   RUST_LOG: debug
@@ -22,9 +25,11 @@ jobs:
     name: Release-plz release
     runs-on: ubuntu-latest
     if: ${{ github.repository_owner == 'phper-framework' }}
+    environment: release
     permissions:
       contents: write
       pull-requests: read
+      id-token: write
     steps:
       - &checkout
         name: Checkout repository
@@ -53,7 +58,6 @@ jobs:
           command: release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
           RUSTUP_TOOLCHAIN: stable
 
   # Create a PR with the new versions and changelog, preparing the next release.
@@ -88,5 +92,4 @@ jobs:
           command: release-pr
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
           RUSTUP_TOOLCHAIN: stable
