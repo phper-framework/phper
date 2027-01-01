@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.2](https://github.com/phper-framework/phper/compare/phper-v0.19.1...phper-v0.19.2) - 2027-01-01
+
+### Other
+
+- Fix ZArr accessors borrowing from the array ([#281](https://github.com/phper-framework/phper/pull/281))
+
 ## [0.19.1](https://github.com/phper-framework/phper/compare/phper-v0.19.0...phper-v0.19.1) - 2026-12-10
 
 ### Other
