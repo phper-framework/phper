@@ -19,7 +19,7 @@ env:
   RUST_BACKTRACE: "1"
   RUSTFLAGS: "-D warnings"
   # bumped periodically by renovate
-  NIGHTLY_TOOLCHAIN: "nightly-2026-11-03"
+  NIGHTLY_TOOLCHAIN: "nightly-2027-01-02"
 
 jobs:
   required:
